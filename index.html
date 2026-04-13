@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张佳萍 - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7fb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 导航栏 */
+        nav {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0a2540;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            background-color: #f0f4f8;
+            border-color: #e0e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 头部 */
+        header {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+            padding: 50px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #0a2540, #1e5a8a, #0a2540);
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            color: #0a2540;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* 内容卡片 */
+        .section {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            color: #0a2540;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f4f8;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: #0a2540;
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+
+        /* 专业能力卡片 */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .skill-card {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #0a2540, #1e5a8a);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #e0e8f0;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card h3 {
+            color: #0a2540;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* 课程列表 */
+        .courses-list {
+            list-style-type: none;
+            margin-top: 25px;
+        }
+
+        .courses-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            transition: padding-left 0.3s ease;
+        }
+
+        .courses-list li:hover {
+            padding-left: 10px;
+        }
+
+        .courses-list li:last-child {
+            border-bottom: none;
+        }
+
+        .courses-list li::before {
+            content: "•";
+            color: #0a2540;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .courses-list li:hover::before {
+            color: #1e5a8a;
+        }
+
+        /* 联系方式 */
+        .contact-info {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            background-color: #f0f4f8;
+            border-color: #e0e8f0;
+            transform: translateX(5px);
+        }
+
+        .contact-item strong {
+            min-width: 80px;
+            color: #0a2540;
+            font-weight: 600;
+        }
+
+        .contact-item span {
+            color: #666;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav>
+            <div class="nav-container">
+                <a href="#about">关于我</a>
+                <a href="#skills">专业能力与兴趣方向</a>
+                <a href="#courses">已修核心课程</a>
+                <a href="#contact">联系方式</a>
+            </div>
+        </nav>
+
+        <!-- 头部 -->
+        <header id="home">
+            <h1>张佳萍</h1>
+            <p>广东科学技术职业学院 · 商学院 · 商务数据分析与应用专业（大二学生）</p>
+        </header>
+
+        <!-- 关于我 -->
+        <section id="about" class="section">
+            <h2>关于我</h2>
+            <p>我是张佳萍，广东科学技术职业学院商学院商务数据分析与应用专业大二学生。已修完Python基础、数据采集与处理、商务数据分析与应用基础等专业课程，具备初步的数据处理与分析能力。对商务数据分析领域充满好奇，正在积极学习更深入的数据挖掘与可视化技能。做事认真细致，乐于在实践中提升自己。</p>
+        </section>
+
+        <!-- 专业能力与兴趣方向 -->
+        <section id="skills" class="section">
+            <h2>专业能力与兴趣方向</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3>Python基础</h3>
+                    <p>掌握基本语法、函数与常用库</p>
+                </div>
+                <div class="skill-card">
+                    <h3>数据采集与处理</h3>
+                    <p>了解爬虫基本原理，能进行数据清洗</p>
+                </div>
+                <div class="skill-card">
+                    <h3>商务数据分析基础</h3>
+                    <p>熟悉分析流程与常用指标</p>
+                </div>
+                <div class="skill-card">
+                    <h3>数据可视化</h3>
+                    <p>学习使用Tableau、Matplotlib制作图表</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 已修核心课程 -->
+        <section id="courses" class="section">
+            <h2>已修核心课程</h2>
+            <ul class="courses-list">
+                <li>Python基础</li>
+                <li>数据采集与处理</li>
+                <li>商务数据分析与应用基础</li>
+                <li>数据库原理</li>
+                <li>统计学基础</li>
+            </ul>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact" class="section">
+            <h2>联系方式</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>邮箱：</strong>
+                    <span>zhang@gdpt.edu.cn</span>
+                </div>
+                <div class="contact-item">
+                    <strong>电话：</strong>
+                    <span>138-8888-2365</span>
+                </div>
+                <div class="contact-item">
+                    <strong>地址：</strong>
+                    <span>广东省珠海市金湾区红旗镇广东科学技术职业学院</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
